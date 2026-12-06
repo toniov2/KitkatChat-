@@ -1,0 +1,354 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user's private WhatsApp Classic profile and preferences.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the profile owner."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "User's WhatsApp display name."
+        },
+        "aboutStatus": {
+          "type": "string",
+          "description": "Classic WhatsApp About/Status text (up to 139 chars)."
+        },
+        "phoneLabel": {
+          "type": "string",
+          "description": "Formatted phone or handle label."
+        },
+        "photoUrl": {
+          "type": "string",
+          "description": "Optional profile photo URL."
+        },
+        "readReceiptsEnabled": {
+          "type": "boolean",
+          "description": "Whether blue double-tick read receipts are enabled."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "aboutStatus",
+        "phoneLabel",
+        "readReceiptsEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Contact": {
+      "title": "Contact",
+      "description": "User's saved WhatsApp contact entry.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID."
+        },
+        "name": {
+          "type": "string",
+          "description": "Contact display name."
+        },
+        "phone": {
+          "type": "string",
+          "description": "Phone number label."
+        },
+        "aboutStatus": {
+          "type": "string",
+          "description": "Contact status tagline."
+        },
+        "avatarColorHex": {
+          "type": "string",
+          "description": "Avatar badge hex color."
+        },
+        "avatarInitials": {
+          "type": "string",
+          "description": "Contact initials for avatar."
+        },
+        "linkedUid": {
+          "type": "string",
+          "description": "Optional Firebase UID for cross-user real-time chat."
+        },
+        "lastSeenLabel": {
+          "type": "string",
+          "description": "Last seen text."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "userId",
+        "name",
+        "phone",
+        "aboutStatus",
+        "avatarColorHex",
+        "avatarInitials",
+        "lastSeenLabel",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CallLog": {
+      "title": "CallLog",
+      "description": "Voice or video call history item.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner UID."
+        },
+        "chatId": {
+          "type": "string",
+          "description": "Optional linked chat ID."
+        },
+        "contactName": {
+          "type": "string",
+          "description": "Contact name."
+        },
+        "avatarColorHex": {
+          "type": "string",
+          "description": "Avatar badge hex color."
+        },
+        "avatarInitials": {
+          "type": "string",
+          "description": "Avatar initials."
+        },
+        "callDirection": {
+          "type": "string",
+          "enum": ["INCOMING", "OUTGOING", "MISSED"],
+          "description": "Call direction status."
+        },
+        "callKind": {
+          "type": "string",
+          "enum": ["VOICE", "VIDEO"],
+          "description": "Call media type."
+        },
+        "durationSeconds": {
+          "type": "integer",
+          "description": "Call duration in seconds."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the call."
+        }
+      },
+      "required": [
+        "userId",
+        "chatId",
+        "contactName",
+        "avatarColorHex",
+        "avatarInitials",
+        "callDirection",
+        "callKind",
+        "durationSeconds",
+        "createdAt"
+      ]
+    },
+    "ChatThread": {
+      "title": "ChatThread",
+      "description": "Direct or group WhatsApp conversation.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Creator UID."
+        },
+        "memberUids": {
+          "type": "array",
+          "description": "Bounded list of participant UIDs."
+        },
+        "title": {
+          "type": "string",
+          "description": "Chat or group title."
+        },
+        "subtitle": {
+          "type": "string",
+          "description": "Last seen or group members summary."
+        },
+        "avatarColorHex": {
+          "type": "string",
+          "description": "Avatar badge hex color."
+        },
+        "avatarInitials": {
+          "type": "string",
+          "description": "Avatar initials."
+        },
+        "chatType": {
+          "type": "string",
+          "enum": ["DIRECT", "GROUP"],
+          "description": "Conversation type."
+        },
+        "lastMessageText": {
+          "type": "string",
+          "description": "Preview of the latest message."
+        },
+        "lastMessageSenderId": {
+          "type": "string",
+          "description": "UID of latest message sender."
+        },
+        "lastMessageStatus": {
+          "type": "string",
+          "enum": ["SENT", "DELIVERED", "READ"],
+          "description": "Delivery receipt status of latest message."
+        },
+        "unreadCount": {
+          "type": "integer",
+          "description": "Unread message count."
+        },
+        "pinned": {
+          "type": "boolean",
+          "description": "Whether chat is pinned to top."
+        },
+        "muted": {
+          "type": "boolean",
+          "description": "Whether notifications are muted."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "memberUids",
+        "title",
+        "subtitle",
+        "avatarColorHex",
+        "avatarInitials",
+        "chatType",
+        "lastMessageText",
+        "lastMessageSenderId",
+        "lastMessageStatus",
+        "unreadCount",
+        "pinned",
+        "muted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual message inside a WhatsApp conversation.",
+      "type": "object",
+      "properties": {
+        "chatId": {
+          "type": "string",
+          "description": "Parent chat document ID."
+        },
+        "senderId": {
+          "type": "string",
+          "description": "Sender Firebase UID."
+        },
+        "senderName": {
+          "type": "string",
+          "description": "Sender display name."
+        },
+        "senderRole": {
+          "type": "string",
+          "enum": ["SELF", "CONTACT"],
+          "description": "Display role in bubble alignment."
+        },
+        "text": {
+          "type": "string",
+          "description": "Message body."
+        },
+        "messageType": {
+          "type": "string",
+          "enum": ["TEXT", "VOICE", "IMAGE", "SYSTEM"],
+          "description": "Message payload type."
+        },
+        "voiceDurationSec": {
+          "type": "integer",
+          "description": "Voice note duration in seconds."
+        },
+        "deliveryStatus": {
+          "type": "string",
+          "enum": ["SENT", "DELIVERED", "READ"],
+          "description": "Tick receipt state."
+        },
+        "memberUids": {
+          "type": "array",
+          "description": "Denormalized participant UIDs matching parent chat."
+        },
+        "replyToText": {
+          "type": "string",
+          "description": "Optional quoted reply snippet."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp."
+        }
+      },
+      "required": [
+        "chatId",
+        "senderId",
+        "senderName",
+        "senderRole",
+        "text",
+        "messageType",
+        "voiceDurationSec",
+        "deliveryStatus",
+        "memberUids",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile and privacy preferences."
+    },
+    "/users/{userId}/contacts/{contactId}": {
+      "schema": { "$ref": "#/entities/Contact" },
+      "description": "Owner-scoped WhatsApp contacts."
+    },
+    "/users/{userId}/calls/{callId}": {
+      "schema": { "$ref": "#/entities/CallLog" },
+      "description": "Owner-scoped voice and video call logs."
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/ChatThread" },
+      "description": "Participant-scoped chat threads."
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Messages inside a chat thread with denormalized memberUids."
+    }
+  }
+}

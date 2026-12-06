@@ -1,0 +1,6 @@
+{
+  "name": "WhatsApp Classic",
+  "description": "WhatsApp client styled in classic Android KitKat Material Design with traditional green palette and real-time messaging.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

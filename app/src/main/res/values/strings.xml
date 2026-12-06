@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">WhatsApp Classic</string>
+    <string name="tab_calls">ЗВОНКИ</string>
+    <string name="tab_chats">ЧАТЫ</string>
+    <string name="tab_contacts">КОНТАКТЫ</string>
+    <string name="welcome_title">Добро пожаловать в WhatsApp</string>
+    <string name="welcome_subtitle">Классический дизайн эпохи Android KitKat, традиционная изумрудная палитра и синхронизация переписки через облако.</string>
+    <string name="sign_in_google">Войти через Google</string>
+    <string name="search_hint">Поиск…</string>
+    <string name="type_message_hint">Введите сообщение</string>
+    <string name="empty_chats_title">Нет активных чатов</string>
+    <string name="empty_chats_body">Нажмите на кнопку нового чата внизу или загрузите демонстрационные диалоги в стиле 2014 года.</string>
+    <string name="empty_calls_title">История звонков пуста</string>
+    <string name="empty_calls_body">Совершите голосовой или видеозвонок из любого чата или списка контактов.</string>
+    <string name="empty_contacts_title">Список контактов пуст</string>
+    <string name="empty_contacts_body">Добавьте контакт по имени, номеру или UID собеседника для начала переписки.</string>
+    <string name="settings_title">Настройки</string>
+    <string name="profile_title">Профиль</string>
+    <string name="default_status">Hey there! I am using WhatsApp.</string>
+</resources>
